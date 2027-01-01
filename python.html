@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Run a scan in Python | VeriTomiX</title>
+<link rel="canonical" href="https://veritomix.github.io/python.html">
+<meta property="og:url" content="https://veritomix.github.io/python.html">
+<meta name="description" content="Run PET, MRI and CT scans in Python inside this page: the NEMA test, a brain MRI, a head CT and more. Nothing is sent to a server.">
+<meta property="og:site_name" content="VeriTomiX">
+<meta property="og:title" content="Run a scan in Python | VeriTomiX">
+<meta property="og:description" content="Run PET, MRI and CT scans in Python inside this page: the NEMA test, a brain MRI, a head CT and more. Nothing is sent to a server.">
+<meta property="og:image" content="https://veritomix.github.io/media/veritomix/app/og.jpg">
+<link rel="icon" href="/media/veritomix/app/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // A saved choice wins; otherwise follow the visitor's clock (light 07:00-19:00), like the rest of the domain.
+  document.documentElement.dataset.theme = 'dark';
+  try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
+</script>
+  <script type="module" crossorigin src="/_app/python-CWUg0KHv.js"></script>
+  <link rel="modulepreload" crossorigin href="/_app/site-BW7ztD4j.js">
+  <link rel="modulepreload" crossorigin href="/_app/preload-helper-ckwbz45p.js">
+  <link rel="stylesheet" crossorigin href="/_app/site-CajJ-6iJ.css">
+  <link rel="stylesheet" crossorigin href="/_app/python-Bcgl5SmV.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="head"></header>
+  <main id="main">
+    <section class="phead"><div class="wrap split">
+      <div><span class="py-tag">Preview</span><h1>Run a scan in Python, here</h1><p class="lede">PET, MRI and CT in 2D with the Python package of CASSOULET, running inside this page on your own machine. Change the code and run it again.</p>
+      <div class="btns"><button class="btn" type="button" id="py-start">Start Python</button><a class="btn ghost" href="#own">On your own computer</a></div>
+      <p class="py-status" id="py-status" role="status">Python loads when you start it: about 30 MB, once.</p></div>
+      <ul class="py-facts">
+        <li><b>Three steps, every scanner</b>Scan an object, reconstruct it, show the image. PET, MRI and CT all work the same way.</li>
+        <li><b>Every box can be changed</b>The code in the box is what runs, and each box runs by itself.</li>
+        <li><b>Your work stays in your browser</b>Code and results are not sent anywhere, and there is no account. Python itself is downloaded from a public library server.</li>
+      </ul>
+    </div></section>
+
+    <section class="sec alt"><div class="wrap">
+      <div class="sh"><h2>Pick one and run it</h2><p>Press Run, or Shift and Enter inside the code.</p></div>
+      <div class="py-cells" id="cells"></div>
+    </div></section>
+
+    <section class="sec" id="own"><div class="wrap split top">
+      <div><h2 id="local-t"></h2><p id="local-p"></p><a class="btn" href="/media/veritomix/python/cassoulet-research.zip" download>Download the package</a></div>
+      <div class="term py-local" id="local"></div>
+    </div></section>
+
+    <section class="sec alt" id="limits"><div class="wrap split top">
+      <div><h2>What these runs are</h2><p>Fast analytical scans for learning and for trying ideas. They are not the full 3D engine.</p><a class="more" href="/developers.html#limits">What CASSOULET does not do</a></div>
+      <ul class="list py-list"><li><b>Planes, not a full ring.</b> PET is scanned in separate transverse planes. There are no oblique lines of response.</li><li><b>Analytical, not Monte Carlo.</b> The NEMA test computes single scatter from the object. In the other PET boxes scatter and randoms are set shares of the counts.</li><li><b>A simulated head.</b> The brain is a volunteer’s (OpenNeuro ds003563, CC0). Skull and scalp are partly assumed, and CT is at one energy.</li><li><b>A browser is slower.</b> Expect the same steps to run a few times faster in a Python on your own computer.</li><li><b>Research use only.</b> The scanner models come from published specifications, not from a vendor.</li></ul>
+    </div></section>
+
+    <section class="close"><div class="wrap">
+      <h2>Want the full engine?</h2><p>3D scans, real anatomy and the other scanners run in CASSOULET Engine.</p>
+      <div class="btns"><a class="btn" data-demo href="#">Request a demo</a><a class="btn ghost" href="/developers.html">For developers</a></div>
+    </div></section>
+  </main>
+  <footer id="foot"></footer>
+</body>
+</html>
