@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassoulet Engine Lite | VeriTomiX</title>
+<link rel="canonical" href="https://veritomix.github.io/lite.html">
+<meta property="og:url" content="https://veritomix.github.io/lite.html">
+<meta name="description" content="Explore simulated static PET, CT and MRI in your browser. Research use only. Clinical use prohibited.">
+<link rel="icon" href="/media/veritomix/app/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/_app/lite-D1c71wxl.js"></script>
+  <link rel="modulepreload" crossorigin href="/_app/site-DDTNxTna.js">
+  <link rel="modulepreload" crossorigin href="/_app/veritomix-python-DWT-njcc.js">
+  <link rel="modulepreload" crossorigin href="/_app/site-CgWhxRDQ.js">
+  <link rel="stylesheet" crossorigin href="/_app/site-DQFfaXsu.css">
+  <link rel="stylesheet" crossorigin href="/_app/lite-XR0Jijjl.css">
+</head>
+<body>
+<header id="head"></header>
+<main id="lab">
+<div class="studio-top">
+<h1><img class="only-d" src="/media/veritomix/app/cassoulet-word-ondark.webp" alt="Cassoulet"><img class="only-l" src="/media/veritomix/app/cassoulet-word-onlight.webp" alt="Cassoulet">Engine Lite</h1>
+<strong>Research use only · Clinical use prohibited</strong>
+<a href="/python.html">Python Lab ↗</a>
+</div>
+<div class="studio">
+<aside>
+<form id="settings">
+<h2>01 &nbsp; Library</h2>
+<div id="cases"></div>
+<h2>02 &nbsp; Model &amp; design</h2>
+<div id="design"></div>
+<h2>03 &nbsp; Simulate</h2>
+<div id="scan"></div>
+</form>
+<div class="launch"><button id="run">▶ &nbsp; Run scan</button><button id="cancel" hidden>Stop</button><button id="reset">Reset</button></div>
+<p id="progress" role="status">Saved example · First run downloads Python and libraries.</p>
+</aside>
+<section class="viewer">
+<div class="tools"><h2 id="study-name"></h2><select aria-label="Recent studies" id="history"></select></div>
+<div id="summary"></div>
+<div class="images">
+<figure><figcaption id="name0"></figcaption><canvas id="view0" aria-label="First image. Select a region to measure." tabindex="0"></canvas></figure>
+<figure><figcaption id="name1"></figcaption><canvas id="view1" aria-label="Second image. Select a region to measure." tabindex="0"></canvas></figure>
+</div>
+<div id="display">
+<label id="plane">Slice <output></output><input type="range" min="1" max="9" value="5"></label>
+<button id="cine" hidden>▶ Play slices</button><label>Window <output id="win"></output><input id="window" type="range" min="30" max="240" value="100" step="5"></label>
+<label>Palette <select id="color"><option value="gray">Grey</option><option value="heat">Hot</option><option value="inverse">Inverted</option></select></label>
+<button id="place">Place lesion</button>
+</div>
+<div class="measure">
+<div class="tools"><h2>04 &nbsp; Analyse</h2><label>ROI radius <output id="rad"></output><input id="radius" type="range" min="1" max="16" value="3"></label></div>
+<p id="tip">Click either image or use the arrow keys to move the linked ROI.</p>
+<div id="values"></div>
+<pre id="notes"></pre>
+</div>
+<div class="tools exports"><button id="save">Study NPZ ↓</button><button id="csv">ROI CSV ↓</button><button id="png">Image PNG ↓</button></div>
+<details><summary>Scope, data &amp; methods</summary>
+<p>Local browser preview. Use bundled teaching models only. Recent scans live in this tab until reload. NPZ includes both arrays in z, y, x order, settings, units and model notes. The CSV describes just the displayed slice. All image measurements use unwindowed values.</p>
+<p>Static PET uses 60 views in 2D and 36 in 2.5D. Nine 4 mm planes share an axial response in 2.5D. There are no oblique lines of response. Activity is relative to the simulated uptake map, not absorbed dose. The input lesion replaces local uptake before acquisition. The NEMA exercise uses a coarser grid and known scatter. Recorded scanner comparisons do not validate this browser configuration.</p>
+<p>CT uses 70 keV fan-beam projections with soft and sharp filtered back-projection. MRI uses assigned tissue properties and eight simulated coils. Brain anatomy derives from OpenNeuro ds003563, CC0. Skull and scalp are partly assumed.</p>
+<p>Clinical use, diagnosis, treatment planning and patient care decisions are prohibited. No patient imports. The first run downloads Pyodide and libraries from jsDelivr.</p>
+</details>
+<p id="credit" data-src="abdomen"></p>
+</section>
+</div>
+</main><footer id="foot"></footer>
+</body></html>

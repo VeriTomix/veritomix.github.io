@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Run a scan in Python | VeriTomiX</title>
+<title>Cassoulet Python documentation | VeriTomiX</title>
 <link rel="canonical" href="https://veritomix.github.io/python.html">
 <meta property="og:url" content="https://veritomix.github.io/python.html">
 <meta name="description" content="Run PET, MRI and CT scans in Python inside this page: the NEMA test, a brain MRI, a head CT and more. Nothing is sent to a server.">
 <meta property="og:site_name" content="VeriTomiX">
-<meta property="og:title" content="Run a scan in Python | VeriTomiX">
+<meta property="og:title" content="Cassoulet Python documentation | VeriTomiX">
 <meta property="og:description" content="Run PET, MRI and CT scans in Python inside this page: the NEMA test, a brain MRI, a head CT and more. Nothing is sent to a server.">
 <meta property="og:image" content="https://veritomix.github.io/media/veritomix/app/og.jpg">
 <link rel="icon" href="/media/veritomix/app/icon.png">
@@ -20,47 +20,64 @@
   document.documentElement.dataset.theme = 'dark';
   try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
 </script>
-  <script type="module" crossorigin src="/_app/python-g3yFqAqH.js"></script>
-  <link rel="modulepreload" crossorigin href="/_app/site-DSPv9E-9.js">
+  <script type="module" crossorigin src="/_app/python-C0fKXz8C.js"></script>
+  <link rel="modulepreload" crossorigin href="/_app/site-DDTNxTna.js">
   <link rel="modulepreload" crossorigin href="/_app/preload-helper-ckwbz45p.js">
-  <link rel="stylesheet" crossorigin href="/_app/site-CfJtTDX_.css">
-  <link rel="stylesheet" crossorigin href="/_app/python-Bcgl5SmV.css">
+  <link rel="modulepreload" crossorigin href="/_app/veritomix-python-DWT-njcc.js">
+  <link rel="stylesheet" crossorigin href="/_app/site-DQFfaXsu.css">
+  <link rel="stylesheet" crossorigin href="/_app/python-LFbzaObJ.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header id="head"></header>
-  <main id="main">
-    <section class="phead"><div class="wrap split">
-      <div><span class="py-tag">Preview</span><h1>Run a scan in Python, here</h1><p class="lede">PET, MRI and CT in 2D with the Python package of CASSOULET, running inside this page on your own machine. Change the code and run it again.</p>
-      <div class="btns"><button class="btn" type="button" id="py-start">Start Python</button><a class="btn ghost" href="#own">On your own computer</a></div>
-      <p class="py-status" id="py-status" role="status">Python loads when you start it: about 30 MB, once.</p></div>
-      <ul class="py-facts">
-        <li><b>Three steps, every scanner</b>Scan an object, reconstruct it, show the image. PET, MRI and CT all work the same way.</li>
-        <li><b>Every box can be changed</b>The code in the box is what runs, and each box runs by itself.</li>
-        <li><b>Your work stays in your browser</b>Code and results are not sent anywhere, and there is no account. Python itself is downloaded from a public library server.</li>
-      </ul>
-    </div></section>
-
+  <main id="main" class="docs">
+    <aside class="guide"><b><img src="/media/veritomix/app/emblem-engine.webp" width="30" height="30" alt="">Research</b><button type="button" class="topics-btn" aria-expanded="false" aria-controls="topics">Browse guides ▾</button><div id="topics">
+      <input id="find-topic" type="search" placeholder="Search guides and API" aria-label="Search guides and API">
+      <nav aria-label="Documentation"><strong>Getting started</strong>
+      <a href="#intro">Overview</a><a href="#own">Installation &amp; CLI</a>
+      <strong>Interactive tutorials</strong><div id="lab-nav"></div>
+      <strong>Reference</strong><a href="#reference">Python API</a><a href="#limits">Scope and limitations</a>
+      <a href="https://github.com/VeriTomix/cassoulet-research">GitHub ↗</a></nav>
+      <small id="no-topic" hidden>No matches. Try PET or MRI.</small>
+    </div></aside><div class="manual" id="intro">
+    <section class="phead"><div class="wrap lab-head">
+      <h1 aria-label="Cassoulet Python Lab">
+        <img class="only-d" src="/media/veritomix/app/cassoulet-word-ondark.webp" alt="Cassoulet">
+        <img class="only-l" src="/media/veritomix/app/cassoulet-word-onlight.webp" alt="Cassoulet">
+        <span>Python Lab</span>
+      </h1>
+      <div class="runtime"><span id="py-status" class="py-status" role="status">First run · 30 MB</span>
+      <button id="py-start" type="button">Start Python</button><a class="lite-link" href="/lite.html">Launch Lite ↗</a></div>
+    </div><p class="wrap research-only">Research use only. Clinical use and patient care decisions are prohibited.</p></section>
     <section class="sec alt"><div class="wrap">
-      <div class="sh"><h2>Pick one and run it</h2><p>Press Run, or Shift and Enter inside the code.</p></div>
       <div class="py-cells" id="cells"></div>
     </div></section>
 
     <section class="sec" id="own"><div class="wrap split top">
-      <div><h2 id="local-t"></h2><p id="local-p"></p><a class="btn" href="/media/veritomix/python/cassoulet-research.zip" download>Download the package</a></div>
+      <div><h2 id="local-t"></h2><p id="local-p"></p><a class="btn" href="https://github.com/VeriTomix/cassoulet-research">CLI on GitHub</a></div>
       <div class="term py-local" id="local"></div>
     </div></section>
 
+    <section class="sec" id="reference"><div class="wrap"><h2>Python API</h2>
+      <p>Use <code>import cassoulet as cs</code>. Choose a model, acquire data and reconstruct it. Click a signature for arguments and an example.</p>
+      <details><summary>cs.body(mm=4, slices=1, ratio=4)</summary>Returns a synthetic object. Pixel spacing is in millimetres. Ratio sets the sphere activity relative to background. Multiple slices select 2.5D PET. <a href="#cell-stack">Explore a stack</a></details>
+      <details><summary>cs.Phantom(activity, mu, mm)</summary>Pass matching square arrays in x, y order. Activity is in kBq/mL and attenuation at 511 keV is in inverse centimetres. <a href="#cell-own">Build an object</a></details>
+      <details><summary>cs.PET().scan(body, seconds=180, seed=1)</summary>Returns a Scan. Set seconds for duration and seed for repeatable noise. Reconstruct the same scan for fair algorithm comparisons. <a href="#cell-pet">Try PET</a></details>
+      <details><summary>scan.with_lesion(x=0, y=-68, diameter=16, increment=10)</summary>Adds projected counts to a simulated 2D PET scan. Coordinates and diameter are in mm. Increment is in kBq/mL. <a href="#cell-lesion">Compare before and after</a></details>
+      <details><summary>scan.reconstruct(method)</summary>Returns an Image. Use OSEM for a PET stack, FBP for CT, and Fourier or SENSE for MRI. <a href="#cell-ct">Compare filters</a></details>
+      <details><summary>cs.show(*images, same=True)</summary>Display images together. Use a shared scale for PET comparisons. Use image.array for numerical work and image.table() for regional measurements. <a href="#cell-brain-mri">See MRI contrasts</a></details>
+      <p><a class="more" href="https://github.com/VeriTomix/cassoulet-research/blob/main/docs/index.md">Browse the full local package reference ↗</a></p>
+    </div></section>
     <section class="sec alt" id="limits"><div class="wrap split top">
       <div><h2>What these runs are</h2><p>Fast analytical scans for learning and for trying ideas. They are not the full 3D engine.</p><a class="more" href="/developers.html#limits">What CASSOULET does not do</a></div>
-      <ul class="list py-list"><li><b>Planes, not a full ring.</b> PET is scanned in separate transverse planes. There are no oblique lines of response.</li><li><b>Analytical, not Monte Carlo.</b> The NEMA test computes single scatter from the object. In the other PET boxes scatter and randoms are set shares of the counts.</li><li><b>A simulated head.</b> The brain is a volunteer’s (OpenNeuro ds003563, CC0). Skull and scalp are partly assumed, and CT is at one energy.</li><li><b>A browser is slower.</b> Expect the same steps to run a few times faster in a Python on your own computer.</li><li><b>Research use only.</b> The scanner models come from published specifications, not from a vendor.</li></ul>
+      <ul class="list py-list"><li><b>PET geometry.</b> PET is scanned in separate transverse planes. There are no oblique lines of response.</li><li><b>Analytical simulation.</b> The NEMA test computes single scatter from the object. In the other PET boxes scatter and randoms are set shares of the counts.</li><li><b>A simulated head.</b> The brain is a volunteer’s (OpenNeuro ds003563, CC0). Skull and scalp are partly assumed, and CT is at one energy.</li><li><b>A browser is slower.</b> Expect the same steps to run a few times faster in a Python on your own computer.</li><li><b>Research use only.</b> The scanner models come from published specifications, not from a vendor.</li></ul>
     </div></section>
 
     <section class="close"><div class="wrap">
       <h2>Want the full engine?</h2><p>3D scans, real anatomy and the other scanners run in CASSOULET Engine.</p>
       <div class="btns"><a class="btn" data-demo href="#">Request a demo</a><a class="btn ghost" href="/developers.html">For developers</a></div>
     </div></section>
-  </main>
+  </div></main>
   <footer id="foot"></footer>
 </body>
 </html>

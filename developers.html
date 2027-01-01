@@ -20,11 +20,11 @@
   document.documentElement.dataset.theme = 'dark';
   try { const h = new Date().getHours(); document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || (h >= 7 && h < 19 ? 'light' : 'dark'); } catch (e) {}
 </script>
-  <script type="module" crossorigin src="/_app/developers-DkoXYzrS.js"></script>
-  <link rel="modulepreload" crossorigin href="/_app/site-DSPv9E-9.js">
+  <script type="module" crossorigin src="/_app/developers-DRlr_MJX.js"></script>
+  <link rel="modulepreload" crossorigin href="/_app/site-DDTNxTna.js">
   <link rel="modulepreload" crossorigin href="/_app/preload-helper-ckwbz45p.js">
   <link rel="modulepreload" crossorigin href="/_app/veritomix-C26BFvA9.js">
-  <link rel="stylesheet" crossorigin href="/_app/site-CfJtTDX_.css">
+  <link rel="stylesheet" crossorigin href="/_app/site-DQFfaXsu.css">
   <link rel="stylesheet" crossorigin href="/_app/liquid-DFpS031k.css">
 </head>
 <body>
@@ -32,9 +32,15 @@
   <header id="head"></header>
   <main id="main">
     <section class="phead"><div class="wrap split">
-      <div><h1>The PET core is open source</h1><p class="lede">CASSOULET simulates PET scans from the activity you put in, in minutes on one GPU. Free to use, change and cite under Apache 2.0.</p>
-      <div class="btns"><a class="btn" href="https://github.com/SaiKiranKumarNalla/cassoulet-sim" target="_blank" rel="noopener">View on GitHub</a><a class="btn ghost" href="/python.html">Run a scan in your browser</a><a class="btn ghost" href="#limits">What it does not do</a></div>
-      <p><b>A new version is coming soon.</b> CASSOULET has changed significantly since the version on GitHub. The latest version will be released soon.</p></div>
+      <div><h1>Cassoulet for developers</h1><p class="lede">Try a scan in your browser or install Cassoulet Research for Python scripts and command-line studies.</p>
+      <div class="btns"><a class="btn" href="/python.html">Open Python lab</a><a class="btn ghost" href="/lite.html">Launch Lite</a><a class="btn ghost" href="https://github.com/VeriTomix/cassoulet-research">Get the CLI on GitHub</a></div>
+      <p>Research use only. Clinical use, commercial use and product bundling are prohibited.</p></div>
+      <a href="/python.html#cell-stack" style="display:block"><div style="background:black;display:flex;padding:16px;border-radius:20px"><img width="50%" src="/media/veritomix/python/plates/stack-8.png" alt="Simulated input activity"><img width="50%" src="/media/veritomix/python/plates/stack-9.png" alt="Reconstructed central PET slice"></div><span class="more">Explore nine PET slices in the 2.5D tutorial →</span></a>
+    </div></section>
+    <section class="sec"><div class="wrap split">
+      <div><h2>Standalone PET core</h2><p class="lede">CASSOULET simulates PET scans from the activity you put in, in minutes on one GPU. Free to use, change and cite under Apache 2.0.</p>
+      <div class="btns"><a class="btn" href="https://github.com/SaiKiranKumarNalla/cassoulet-sim" target="_blank" rel="noopener">Apache 2.0 repository</a><a class="btn ghost" href="/python.html">Run a scan in your browser</a><a class="btn ghost" href="#limits">What it does not do</a></div>
+      <p>The details below describe the separate Apache-licensed PET project.</p></div>
       <div class="lq-desk"><div class="lq term" id="term"></div></div>
     </div></section>
     <section class="sec alt"><div class="wrap split top">
