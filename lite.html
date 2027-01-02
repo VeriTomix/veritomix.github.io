@@ -8,34 +8,58 @@
 <meta name="description" content="Explore simulated static PET, CT and MRI in your browser. Research use only. Clinical use prohibited.">
 <link rel="icon" href="/media/veritomix/app/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/_app/lite-D1c71wxl.js"></script>
+  <script type="module" crossorigin src="/_app/lite-Cdn-qM3M.js"></script>
   <link rel="modulepreload" crossorigin href="/_app/site-DDTNxTna.js">
   <link rel="modulepreload" crossorigin href="/_app/veritomix-python-DWT-njcc.js">
-  <link rel="modulepreload" crossorigin href="/_app/site-CgWhxRDQ.js">
   <link rel="stylesheet" crossorigin href="/_app/site-DQFfaXsu.css">
-  <link rel="stylesheet" crossorigin href="/_app/lite-XR0Jijjl.css">
+  <link rel="stylesheet" crossorigin href="/_app/lite-BkTZfEeR.css">
 </head>
 <body>
-<header id="head"></header>
+<div class="desktop">
+<nav class="rail" aria-label="Cassoulet modules">
+<a class="identity" href="#home"><img src="/media/veritomix/app/emblem-engine.webp" width="38" alt=""><span><img src="/media/veritomix/app/cassoulet-word-ondark.webp" width="107" alt="Cassoulet">Engine Lite</span></a>
+<div id="routes"></div>
+<div class="rail-bottom"><a href="/python.html">Python Lab ↗</a><a href="/">VeriTomiX ↗</a><small>Research use only<br>Clinical use prohibited</small></div>
+</nav>
 <main id="lab">
-<div class="studio-top">
-<h1><img class="only-d" src="/media/veritomix/app/cassoulet-word-ondark.webp" alt="Cassoulet"><img class="only-l" src="/media/veritomix/app/cassoulet-word-onlight.webp" alt="Cassoulet">Engine Lite</h1>
-<strong>Research use only · Clinical use prohibited</strong>
-<a href="/python.html">Python Lab ↗</a>
-</div>
-<div class="studio">
+<header class="bar"><a href="#home" aria-label="Return home">‹ &nbsp; Home</a><span id="crumb"></span><a id="lab-return" href="/python.html">Python Lab ↗</a><span class="ruo">Research only · No clinical use</span><button id="save-study">Save study</button></header>
+<div id="notice" role="status"></div>
+<div class="space">
+<section id="home" class="screen">
+<div class="welcome"><div><small>● &nbsp; RESEARCH WORKSPACE</small><h1>Cassoulet Engine Lite</h1><p>Design a study, simulate a scan and measure the result.</p><div class="actions"><a class="primary" href="#library">＋ New study</a><a href="#studies">Open study</a></div></div><div class="orbit"><img src="/media/veritomix/app/emblem-engine.webp" alt=""></div></div>
+<h2>Workspace</h2><div id="shortcuts"></div>
+<h2>Start with a teaching case</h2><div class="cards" id="featured"></div>
+<div class="section-title"><h2>Recent studies</h2><a href="#studies">All studies →</a></div><div id="recent"></div>
+</section>
+<section id="library" class="screen" hidden>
+<div class="section-title"><h1>Library</h1><div id="filters" class="actions"></div></div>
+<p>Select a teaching model. PET supports a single plane or a nine-slice stack. Brain MRI, CT and the NEMA exercise use 2D views.</p>
+<div id="catalog" class="cards"></div>
+</section>
+<section id="studies" class="screen" hidden><div class="section-title"><h1>Studies</h1><a class="primary" href="#library">＋ New study</a></div>
+<p>Recent runs stay in this tab. Choose Save study in Analyser to keep a result in this browser.</p>
+<h2>Session</h2><div id="session"></div><h2>Saved on this device</h2><div id="stored"></div>
+</section>
+<div class="studio screen" hidden>
 <aside>
+<h2 id="module-title"></h2>
 <form id="settings">
-<h2>01 &nbsp; Library</h2>
-<div id="cases"></div>
-<h2>02 &nbsp; Model &amp; design</h2>
-<div id="design"></div>
-<h2>03 &nbsp; Simulate</h2>
-<div id="scan"></div>
+<h3>Subject</h3><div id="cases"></div>
+<h3 id="design-title">Geometry</h3><div id="design"></div>
+<h3 id="scan-title">Acquisition</h3><div id="scan"></div>
 </form>
-<div class="launch"><button id="run">▶ &nbsp; Run scan</button><button id="cancel" hidden>Stop</button><button id="reset">Reset</button></div>
-<p id="progress" role="status">Saved example · First run downloads Python and libraries.</p>
+<div class="launch"><button id="run" class="primary">▶ Run scan</button><button id="cancel" hidden>Stop</button><button id="reset">Reset</button></div>
+<p id="progress" role="status">First run downloads Python and libraries.</p>
+<div id="steps"></div>
 </aside>
+<section id="draft">
+<div class="section-title"><h2 id="draft-title"></h2><span class="tag">Input preview</span></div>
+<div id="draft-tools"></div>
+<div id="draft-images" class="images"><figure><figcaption>Activity · kBq/mL</figcaption><canvas width="512" height="512" id="activity" aria-label="Activity map"></canvas></figure><figure><figcaption>Attenuation · cm⁻¹</figcaption><canvas width="512" height="512" id="attenuation" aria-label="Attenuation map"></canvas></figure></div>
+<div id="preset-preview"></div>
+<div id="draft-readout"></div>
+<p id="draft-help"></p>
+</section>
 <section class="viewer">
 <div class="tools"><h2 id="study-name"></h2><select aria-label="Recent studies" id="history"></select></div>
 <div id="summary"></div>
@@ -47,23 +71,21 @@
 <label id="plane">Slice <output></output><input type="range" min="1" max="9" value="5"></label>
 <button id="cine" hidden>▶ Play slices</button><label>Window <output id="win"></output><input id="window" type="range" min="30" max="240" value="100" step="5"></label>
 <label>Palette <select id="color"><option value="gray">Grey</option><option value="heat">Hot</option><option value="inverse">Inverted</option></select></label>
-<button id="place">Place lesion</button>
+
 </div>
 <div class="measure">
-<div class="tools"><h2>04 &nbsp; Analyse</h2><label>ROI radius <output id="rad"></output><input id="radius" type="range" min="1" max="16" value="3"></label></div>
+<div class="tools"><h2>Region measurements</h2><label>ROI radius <output id="rad"></output><input id="radius" type="range" min="1" max="16" value="3"></label></div>
 <p id="tip">Click either image or use the arrow keys to move the linked ROI.</p>
 <div id="values"></div>
 <pre id="notes"></pre>
 </div>
 <div class="tools exports"><button id="save">Study NPZ ↓</button><button id="csv">ROI CSV ↓</button><button id="png">Image PNG ↓</button></div>
-<details><summary>Scope, data &amp; methods</summary>
-<p>Local browser preview. Use bundled teaching models only. Recent scans live in this tab until reload. NPZ includes both arrays in z, y, x order, settings, units and model notes. The CSV describes just the displayed slice. All image measurements use unwindowed values.</p>
+</section></div><div class="scope"><details><summary>Scope, data &amp; methods</summary>
+<p>Local browser preview. Use bundled teaching models only. Only studies explicitly saved to this browser persist after reload. NPZ includes both arrays in z, y, x order, settings, units and model notes. The CSV describes just the displayed slice. All image measurements use unwindowed values.</p>
 <p>Static PET uses 60 views in 2D and 36 in 2.5D. Nine 4 mm planes share an axial response in 2.5D. There are no oblique lines of response. Activity is relative to the simulated uptake map, not absorbed dose. The input lesion replaces local uptake before acquisition. The NEMA exercise uses a coarser grid and known scatter. Recorded scanner comparisons do not validate this browser configuration.</p>
 <p>CT uses 70 keV fan-beam projections with soft and sharp filtered back-projection. MRI uses assigned tissue properties and eight simulated coils. Brain anatomy derives from OpenNeuro ds003563, CC0. Skull and scalp are partly assumed.</p>
 <p>Clinical use, diagnosis, treatment planning and patient care decisions are prohibited. No patient imports. The first run downloads Pyodide and libraries from jsDelivr.</p>
 </details>
-<p id="credit" data-src="abdomen"></p>
-</section>
-</div>
-</main><footer id="foot"></footer>
+<p id="credit">Abdomen adapted from <a href="https://doi.org/10.5281/zenodo.17407158">ColonVessels 2026</a>, Hrubovcak et al., CC BY 4.0. Segmentation performed with TotalSegmentator. Simulated images only.</p>
+</div></div></main></div>
 </body></html>
